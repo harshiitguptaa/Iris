@@ -1,0 +1,23 @@
+{
+  "name": "ai-chatbot-desktop",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main/main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron . --no-sandbox --ozone-platform=x11 --class=ChatbotOverlay"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^43.1.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "form-data": "^4.0.6",
+    "marked": "^4.3.0",
+    "msedge-tts": "^2.0.7",
+    "systeminformation": "^5.31.16"
+  }
+}

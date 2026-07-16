@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="styles/theme.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+  <div id="panel" class="panel closed">
+
+    <div class="panel-header">
+      <div class="header-left">
+        <div class="mini-orb">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="6" fill="#fff"/></svg>
+        </div>
+        <div class="header-text">
+          <div class="header-title">Iris</div>
+          <div class="header-status"><span class="status-dot"></span>Online · responds instantly</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="persistent-nav">
+      <button id="chatToggle" class="nav-btn active" title="Chat">
+        <svg viewBox="0 0 24 24" width="15" height="15">
+          <path d="M4 4h16v12H8l-4 4V4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span>Chat</span>
+      </button>
+      <button id="notesToggle" class="nav-btn" title="Quick notes">
+        <svg viewBox="0 0 24 24" width="15" height="15">
+          <path d="M6 2h9l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M9 12h8M9 16h8M9 8h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span>Notes</span>
+      </button>
+      <button id="statsToggle" class="nav-btn" title="Show system stats">
+        <svg viewBox="0 0 24 24" width="15" height="15">
+          <path d="M4 14h3v6H4zM10.5 9h3v11h-3zM17 4h3v16h-3z" fill="currentColor"/>
+        </svg>
+        <span>Stats</span>
+      </button>
+      <button id="clipboardToggle" class="nav-btn" title="Clipboard history">
+        <svg viewBox="0 0 24 24" width="15" height="15">
+          <rect x="6" y="4" width="12" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="9" y="2" width="6" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <span>Clipboard</span>
+      </button>
+      <button id="launcherToggle" class="nav-btn" title="Quick launcher">
+        <svg viewBox="0 0 24 24" width="15" height="15">
+          <path d="M4 20L20 4M14 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Launcher</span>
+      </button>
+      <button id="memoryToggle" class="nav-btn" title="Remember conversation context">
+        <svg viewBox="0 0 24 24" width="15" height="15">
+          <path d="M12 2C8 2 5 5 5 9c0 2.5 1.2 4 2.5 5.3L8 18h8l.5-3.7C17.8 13 19 11.5 19 9c0-4-3-7-7-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M9.5 21h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>Memory</span>
+      </button>
+    </div>
+
+    <div id="notesView" class="notes-view hidden">
+      <div class="notes-toolbar">
+        <button id="newNoteBtn" class="new-note-btn">+ New note</button>
+        <div class="notes-search-wrap">
+          <input id="notesSearch" type="text" placeholder="Search notes..." />
+        </div>
+      </div>
+      <div class="notes-categories" id="notesCategories">
+        <button class="cat-pill active" data-cat="all">All</button>
+        <button class="cat-pill" data-cat="work">● Work</button>
+        <button class="cat-pill" data-cat="personal">● Personal</button>
+        <button class="cat-pill" data-cat="ideas">● Ideas</button>
+        <button class="cat-pill" data-cat="study">● Study</button>
+      </div>
+      <div id="notesListHost">
+        <div class="notes-grid" id="notesGrid"></div>
+      </div>
+      <div id="notesEditorHost" class="hidden"></div>
+    </div>
+
+    <div id="statsView" class="stats-view hidden">
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card"><div class="stat-label">Loading system stats…</div></div>
+      </div>
+    </div>
+
+
+    <div id="clipboardView" class="clipboard-view hidden">
+      <div class="clip-toolbar">
+        <button id="addClipBtn" class="new-note-btn">+ Add clip</button>
+        <div class="notes-search-wrap">
+          <input id="clipSearch" type="text" placeholder="Search clips..." />
+        </div>
+      </div>
+      <div class="notes-categories" id="clipFilters">
+        <button class="cat-pill active" data-filter="all">All</button>
+        <button class="cat-pill" data-filter="pinned">📌 Pinned</button>
+        <button class="cat-pill" data-filter="favorite">⭐ Favorites</button>
+        <button class="cat-pill" data-filter="text">Text</button>
+        <button class="cat-pill" data-filter="code">Code</button>
+        <button class="cat-pill" data-filter="link">Link</button>
+        <button class="cat-pill" data-filter="color">Color</button>
+      </div>
+      <div id="clipListHost">
+        <div class="notes-grid clip-grid" id="clipGrid"></div>
+      </div>
+      <div id="clipDetailHost" class="hidden"></div>
+    </div>
+
+    <div id="launcherView" class="launcher-view hidden">
+      <div class="launcher-hero">
+        <div class="launcher-badge">✦ AI-Powered Launcher</div>
+        <h1>Launch <span class="launcher-gradient">anything.</span></h1>
+        <p>Type a prompt in plain English — Iris opens it for you.</p>
+      </div>
+
+      <div class="launcher-sudo-row">
+        <button id="sudoToggle" class="sudo-toggle-btn" title="Allow admin (sudo) commands">
+          <svg viewBox="0 0 24 24" width="14" height="14">
+            <path d="M12 2l7 3v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V5l7-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span>Sudo commands: <b id="sudoStateLabel">Off</b></span>
+        </button>
+      </div>
+
+      <div class="launcher-search-wrap">
+        <input id="launcherInput" type="text" placeholder="Open VS Code, play music, launch Terminal..." />
+      </div>
+
+      <div id="launcherConfirmBox" class="launcher-confirm hidden"></div>
+
+      <div class="launcher-section">
+        <div class="launcher-section-label">Suggestions</div>
+        <div class="launcher-pills">
+          <button class="launcher-pill" data-prompt="Open my downloads folder">✦ Open downloads folder</button>
+          <button class="launcher-pill" data-prompt="Take a screenshot">✦ Take a screenshot</button>
+          <button class="launcher-pill" data-prompt="Open a new terminal">✦ New terminal</button>
+        </div>
+      </div>
+
+      <div class="launcher-section">
+        <div class="launcher-section-label">Quick Actions</div>
+        <div class="launcher-quick-list" id="launcherQuickList"></div>
+      </div>
+
+      <div class="launcher-section">
+        <div class="launcher-section-label">Pinned Apps</div>
+        <div class="launcher-app-grid" id="launcherAppGrid">
+          <div class="stat-sub">Loading installed apps…</div>
+        </div>
+      </div>
+
+      <div class="launcher-section">
+        <div class="launcher-section-label">Recent</div>
+        <div class="launcher-recent-list" id="launcherRecentList">
+          <div class="stat-sub">Nothing launched yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-messages" id="messages">
+      <div class="welcome" id="welcome">
+        <div class="welcome-orb">
+          <div class="ring ring-outer"></div>
+          <div class="ring ring-dashed"></div>
+          <div class="core"></div>
+        </div>
+        <h1>How can I help you?</h1>
+        <p>I'm Iris — ask me anything. I think, write, code, and research.</p>
+
+        <div class="suggestions">
+          <button class="suggestion-card" data-fill="Summarize this document: ">
+            <div class="s-title">Summarize a document</div>
+            <div class="s-sub">Click to try</div>
+          </button>
+          <button class="suggestion-card" data-fill="Write clean, well-documented code for ">
+            <div class="s-title">Write clean code</div>
+            <div class="s-sub">Click to try</div>
+          </button>
+          <button class="suggestion-card" data-fill="Explain this concept simply: ">
+            <div class="s-title">Explain a concept</div>
+            <div class="s-sub">Click to try</div>
+          </button>
+          <button class="suggestion-card" data-fill="Fix the bug in this code: ">
+            <div class="s-title">Debug my code</div>
+            <div class="s-sub">Click to try</div>
+          </button>
+          <button class="suggestion-card" data-fill="Give me 5 ideas for ">
+            <div class="s-title">Brainstorm ideas</div>
+            <div class="s-sub">Click to try</div>
+          </button>
+          <button class="suggestion-card" data-fill="Draft a message about ">
+            <div class="s-title">Draft a message</div>
+            <div class="s-sub">Click to try</div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-input">
+      <textarea id="chatInput" placeholder="Message Iris..." rows="1"></textarea>
+      <button id="sendBtn" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="20" height="20">
+          <path d="M12 4L12 20M12 4L6 10M12 4L18 10" stroke="#000" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="panel-footer">
+      <span>⏎ send · ⇧⏎ newline</span>
+    </div>
+
+  </div>
+
+  <script src="../node_modules/marked/marked.min.js"></script>
+  <script src="scripts/markdown.js"></script>
+  <script src="scripts/chat.js"></script>
+  <script src="scripts/viewSwitcher.js"></script>
+  <script src="scripts/notes.js"></script>
+  <script src="scripts/launcher.js"></script>
+  <script src="scripts/clipboard.js"></script>
+  <script src="scripts/stats.js"></script>
+  <script src="scripts/ui.js"></script>
+</body>
+</html>
